@@ -45,7 +45,11 @@ BANNED_WORDS = ["sorry", "admit", "axiom", "native_decide", "initialize", "built
                 "Lean.Elab", "Lean.Meta", "IO", "ofReduceBool", "decide_by_kernel",
                 # An instance, class or unification hint declared in the file would also be in
                 # scope when the statement is checked, and could change what the statement means.
-                "instance", "class", "unif_hint", "deriving", "export"]
+                "instance", "class", "unif_hint", "deriving", "export", "attribute"]
+# Commands that run or inspect code. Lean accepts a command anywhere, not only at the start of a
+# line, so these are banned anywhere; a bare # (Mathlib's #s, the size of s) stays allowed.
+BANNED_COMMANDS = re.compile(r"#(eval|exit|print|check|reduce|guard\w*|synth|help|lint|find|where|time|"
+                             r"compile\w*|test|sample|norm_num|simp|conv|explode|lookup|leansearch|loogle|moogle)\b")
 
 
 class Reject(Exception):
@@ -129,12 +133,13 @@ def static_checks(src, n, skeleton_imports):
     for w in BANNED_WORDS:
         if re.search(rf"(?<![\w.']){re.escape(w)}(?![\w'])", code):
             raise Reject(f"'{w}' is not allowed")
+    m = BANNED_COMMANDS.search(code)
+    if m:
+        raise Reject(f"#{m.group(1)} is not allowed")
     for line_no, line in enumerate(code.split("\n"), 1):
         s = line.strip()
-        if s.startswith("#"):
+        if re.match(r"#[A-Za-z_]", s):
             raise Reject(f"line {line_no}: # commands are not allowed")
-        if re.match(r"^(local\s+|scoped\s+)?attribute\b", s):
-            raise Reject(f"line {line_no}: attribute commands are not allowed")
         for opt in re.findall(r"\bset_option\s+([\w.]+)", s):
             if opt not in ALLOWED_OPTIONS:
                 raise Reject(f"line {line_no}: set_option {opt} is not allowed")
