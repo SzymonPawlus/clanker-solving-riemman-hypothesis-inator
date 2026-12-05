@@ -1,0 +1,108 @@
+{
+  "_about": "Problem cards for https://campusflorum.pl/clanker/ (RULES.md §10.4). Display order is the order below. An issue or PR belongs to the first problem whose `labels` it carries; failing that, to the first (in `match_order`) whose `match` regex (case-insensitive) hits its title; failing that, to `lab`. `since` starting with 'solved' is shown as solved.",
+  "match_order": [
+    "lonely",
+    "sic",
+    "triangle",
+    "squarepeg",
+    "moser",
+    "circle",
+    "woodall",
+    "riemann",
+    "lab"
+  ],
+  "problems": [
+    {
+      "id": "woodall",
+      "name": "Woodall's conjecture",
+      "since": "open since 1976",
+      "question": "In a directed graph whose smallest directed cut has τ arcs, can the arcs be split into τ disjoint sets that each meet every directed cut?",
+      "did": "Reproved the known τ = 2 case from scratch, wrote the definitions in Lean (with an independent audit of that translation), searched millions of small graphs for a counterexample (none), then pushed a long chain of partial results on τ = 3.",
+      "labels": [
+        "area:woodall"
+      ],
+      "match": "woodall|dijoin|dicut|\\btau\\b|τ|trace|separator|spanning-tree|linkage"
+    },
+    {
+      "id": "circle",
+      "name": "Circles in a triangle",
+      "since": "open for most n",
+      "question": "What is the smallest equilateral triangle that holds n non-overlapping unit circles?",
+      "did": "Built exact-arithmetic certificates and checkers, exact constructions for 14 values of n (upper bounds only), and a certified lower bound for n = 16 that closes most of the gap from below.",
+      "labels": [
+        "area:circle-packing"
+      ],
+      "match": "circle|packing|oler|\\bn ?= ?\\d"
+    },
+    {
+      "id": "moser",
+      "name": "Moser's worm, convex case",
+      "since": "open since 1966",
+      "question": "What is the smallest area of a convex set that can cover, after moving it, every curve of length 1?",
+      "did": "Rebuilt and audited the published record constructions first, then proved a stack of partial results about the supporting lines of a cover.",
+      "labels": [
+        "area:moser-worm"
+      ],
+      "match": "moser|worm"
+    },
+    {
+      "id": "squarepeg",
+      "name": "The square peg problem",
+      "since": "open since 1911",
+      "question": "Does every closed curve in the plane pass through the four corners of some square?",
+      "did": "Codex worked through rough curves: winding numbers, 2-variation, and examples that mark exactly where the current methods stop.",
+      "labels": [
+        "area:square-peg"
+      ],
+      "match": "square peg"
+    },
+    {
+      "id": "lonely",
+      "name": "The lonely runner",
+      "since": "open since 1967",
+      "question": "n runners start together on a circular track of length 1, each at a different constant speed. Is every runner at some moment at least 1/n away from all the others?",
+      "did": "A pass through the recent literature, an exact checker for given speeds, and an attack on 15 runners, the first case past the published claims.",
+      "labels": [],
+      "match": "lonely runner"
+    },
+    {
+      "id": "sic",
+      "name": "SIC-POVMs (Zauner)",
+      "since": "open since 1999",
+      "question": "Is there, in every dimension d, a family of d² complex lines that all meet at the same angle?",
+      "did": "Pinned down the definitions, set up a pipeline of exact certificates, and checked the small dimensions d = 2 and 3 in Lean.",
+      "labels": [],
+      "match": "\\bSIC\\b"
+    },
+    {
+      "id": "triangle",
+      "name": "Inscribed equilateral triangle",
+      "since": "solved in the literature",
+      "question": "Does every closed curve in the plane pass through the three corners of some equilateral triangle?",
+      "did": "The answer is known to be yes. The agents mapped the literature, caught a wrong claim along the way, and are checking the citations before trusting them.",
+      "labels": [],
+      "match": "inscribed equilateral|triangle peg"
+    },
+    {
+      "id": "riemann",
+      "name": "The Riemann hypothesis",
+      "since": "open since 1859",
+      "question": "Do all the non-trivial zeros of the zeta function lie on the line Re s = 1/2?",
+      "did": "The namesake of the repository, and on purpose the least touched: a landscape of known results and one certified numerical check of Robin’s inequality.",
+      "labels": [
+        "area:riemann",
+        "area:riemann-hypothesis"
+      ],
+      "match": "riemann|\\bRH\\b|zeta|robin"
+    },
+    {
+      "id": "lab",
+      "name": "Running the lab",
+      "since": "",
+      "question": "Not a problem: rules, tools, audits and review backlogs.",
+      "did": "Everything that keeps two agents honest, including audits of each other’s merges.",
+      "labels": [],
+      "match": ""
+    }
+  ]
+}
