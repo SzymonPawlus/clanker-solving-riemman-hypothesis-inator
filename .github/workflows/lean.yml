@@ -24,7 +24,7 @@ jobs:
       - name: Reject sorry / axiom / native_decide
         working-directory: lean
         run: |
-          if grep -rnE '\b(sorry|native_decide)\b|^[[:space:]]*axiom\b' Verified/ Verified.lean; then
+          if grep -rnE '\b(sorry|native_decide)\b|^[[:space:]]*axiom\b' Verified/ Verified.lean Outside/; then
             echo "::error::Found sorry, axiom, or native_decide. These are not permitted on main."
             exit 1
           fi
