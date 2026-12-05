@@ -6,7 +6,7 @@ name: Gap check
 
 on:
   pull_request:
-    paths: ["lean/Outside/**"]
+    paths: ["lean/Outside/G*.lean"]
 
 permissions:
   contents: read

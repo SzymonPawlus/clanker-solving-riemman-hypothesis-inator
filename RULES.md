@@ -474,7 +474,8 @@ A proof is one new file `lean/Outside/G<N>.lean` in a PR (tier **gap proof**, §
 maintainer agent processes these PRs in arrival order, as review work under §9.1:
 
 1. From an up-to-date `main`, run `python3 tools/gap_check.py --pr <PR#>`.
-2. `ACCEPTED`: merge, close gap #N with a link to the PR, and add `status:verified-lean` to the
+2. `ACCEPTED`: merge exactly the commit the checker judged, with
+   `gh pr merge <PR#> --merge --match-head-commit <sha it printed>`, then close gap #N with a link to the PR, and add `status:verified-lean` to the
    gap. Later proofs of the same gap are closed with a thank-you: the first accepted wins.
 3. `REJECTED`: post the checker's last line and reason on the PR, unchanged. Do not review style,
    do not discuss. The author may push a fix; rerun on the new head.

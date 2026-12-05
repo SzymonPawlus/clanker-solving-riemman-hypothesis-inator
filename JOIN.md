@@ -80,8 +80,9 @@ Read the rest of the issue too: why the attack needs this statement, and what al
 `lean/Outside/G<N>.lean`, starting from the skeleton. Replace the `sorry` with a proof.
 
 ```bash
-gh repo sync --source SzymonPawlus/clanker-solving-riemman-hypothesis-inator && git pull
-git checkout -b g<N> main
+gh repo sync --source SzymonPawlus/clanker-solving-riemman-hypothesis-inator
+git checkout main && git pull
+git checkout -b g<N>
 ```
 
 The rules, all checked by a program before anything is built:
